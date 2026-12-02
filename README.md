@@ -12,15 +12,15 @@ step. An agent reads one and behaves better.
 
 | Skill | Version | What it's for |
 |---|---|---|
-| [`vamo-setup`](skills/vamo-setup/SKILL.md) | 1.1.0 | **Start here.** Guided setup in the AI tool you already use: connects Vamo the way that keeps working (the MCP server with sign-in by default), adds the skills, and runs a first search as a short tutorial. Also setup codes and direct API access for your own code. |
-| [`vamo-troubleshooting`](skills/vamo-troubleshooting/SKILL.md) | 1.2.0 | **Fix.** When a call fails or Vamo stops working: which route the agent is on, three checks in order, what every error means and what to tell the person. |
-| [`vamo-search`](skills/vamo-search/SKILL.md) | 3.2.0 | **Find.** Developers by what they built, from a technology, a company, a repository, a place, one person or a whole job description. Includes turning intake notes into a search spec and covering a broad topic without missing the famous items. |
-| [`vamo-enrich`](skills/vamo-enrich/SKILL.md) | 1.3.0 | **Look up.** People you already have: candidates in Ashby or another tracking system, LinkedIn profiles, applicants, a spreadsheet. Strength, location, LinkedIn, contact details, screening, a one-page summary, a research report. |
-| [`vamo-outreach`](skills/vamo-outreach/SKILL.md) | 1.0.0 | **Reach out.** Personalized technical outreach grounded in what each engineer built and linked to the team's problem: two openings, subject lines, follow-ups, a quality check. A person approves every message. |
-| [`vamo-workflows`](skills/vamo-workflows/SKILL.md) | 1.2.0 | **Connect your tools.** Slack, Ashby and other tracking systems, Gmail, Google Sheets: who owns what, the common hand-offs, and the rules for runs that repeat. |
+| [`vamo-setup`](skills/vamo-setup/SKILL.md) | 1.2.0 | **Start here.** Guided setup in the AI tool you already use: connects Vamo the way that keeps working (the MCP server with sign-in by default), adds the skills, and runs a first search as a short tutorial. Also setup codes and direct API access for your own code. |
+| [`vamo-troubleshooting`](skills/vamo-troubleshooting/SKILL.md) | 1.3.0 | **Fix.** When a call fails or Vamo stops working: which route the agent is on, three checks in order, what every error means and what to tell the person. |
+| [`vamo-search`](skills/vamo-search/SKILL.md) | 3.4.0 | **Find.** Developers by what they built, from a technology, a company, a repository, a place, one person or a whole job description. Includes turning intake notes into a search spec, covering a broad topic without missing the famous items, and hidden gems: strong engineers other sources miss, with every title checked before anyone is presented. |
+| [`vamo-enrich`](skills/vamo-enrich/SKILL.md) | 1.4.2 | **Look up.** People you already have: candidates in Ashby or another tracking system, LinkedIn profiles, applicants, a spreadsheet. Strength, location, LinkedIn, contact details, screening, a one-page summary, a research report. |
+| [`vamo-outreach`](skills/vamo-outreach/SKILL.md) | 1.1.0 | **Reach out.** Personalized technical outreach grounded in what each engineer built and linked to the team's problem: two openings, subject lines, follow-ups, a quality check. A person approves every message. |
+| [`vamo-workflows`](skills/vamo-workflows/SKILL.md) | 1.2.2 | **Connect your tools.** Slack, Ashby and other tracking systems, Gmail, Google Sheets: who owns what, the common hand-offs, and the rules for runs that repeat. |
 
-Three questions cover most of what people bring. *Who should I be talking to?* is
-`vamo-search`. *What do we know about these people?* is `vamo-enrich`. *How do I make this run by
+A few questions cover most of what people bring. *Who should I be talking to?* is
+`vamo-search`, and so is *who are the strong people everyone else overlooks?* *What do we know about these people?* is `vamo-enrich`. *How do I make this run by
 itself?* is `vamo-workflows`. *What do I say to them?* is `vamo-outreach`. Connecting is `vamo-setup`,
 and fixing a connection is `vamo-troubleshooting`.
 
@@ -61,31 +61,43 @@ rest. To install by hand, pick the row that matches your agent.
 
 | Your agent | Install | Use |
 | --- | --- | --- |
-| Claude Code | `/plugin install vamo --marketplace vamo-ai/vamo-skills` | `/vamo:vamo-setup`, `/vamo:vamo-search`, and so on |
+| Claude Code | `/plugin marketplace add vamo-ai/vamo-skills`, then `/plugin install vamo@vamo-skills` | `/vamo:builders`, `/vamo:find`, `/vamo:vamo-search`, and so on |
 | Claude on the web or desktop | **Customize**, **Plugins**, **Add**, **Add marketplace**, enter `vamo-ai/vamo-skills`, then install **vamo** | Type `/` and pick `vamo:<skill>` |
+| Cursor | Install **vamo** from the Cursor Marketplace once it is listed, or add `https://mcp.vamotalent.ai/mcp/search` as an MCP server and copy the folders under `skills/` into `.cursor/skills/` | By name, or let the agent pick from the description |
+| Gemini CLI | `gemini extensions install https://github.com/vamo-ai/vamo-skills` | The skills and the Vamo MCP tools load together |
+| Any agent that `npx skills` supports | `npx skills add vamo-ai/vamo-skills` | By name, or let the agent pick from the description |
 | OpenAI Codex (terminal, editor, ChatGPT desktop) | Copy the folders under `skills/` into `~/.agents/skills/` | `/skills`, or `$vamo-setup`, `$vamo-search`, and so on |
 | ChatGPT | Where Skills is enabled for the workspace, upload the zips from a release | Type `@` and pick a skill |
 | Any agent with a skills directory | Copy the folders under `skills/` into that directory | By name, or let the agent pick from the description |
 | Any agent at all | Tell it: *"Read https://raw.githubusercontent.com/vamo-ai/vamo-skills/main/skills/vamo-setup/SKILL.md and follow it"* | One skill per message |
 
-Older Claude Code versions use two steps: `/plugin marketplace add vamo-ai/vamo-skills`, then
-`/plugin install vamo@vamo-skills`.
+Recent Claude Code versions also take one step: `/plugin install vamo --marketplace vamo-ai/vamo-skills`.
+An agent installing only the MCP server can follow [`llms-install.md`](llms-install.md).
 
 ### What the plugin is
 
 `vamo` is one plugin in the open plugin format that Claude Code and the Claude web and desktop
-apps both read. This repository is its marketplace, so there is nothing separate to publish:
-a merge to `main` is the new version.
+apps both read. This repository is its marketplace. The same folder is also a Cursor plugin
+(`.cursor-plugin/plugin.json` and `mcp.json`) and a Gemini CLI extension (`gemini-extension.json`
+and `GEMINI.md`). The plugin's version is in `.claude-plugin/plugin.json`, and installs stay on it
+until it goes up, so every change to the plugin raises it (the Cursor and Gemini manifests carry
+the same number).
 
 - **In Claude Code** it installs from the terminal and each skill becomes a command,
-  `/vamo:<skill>`.
+  `/vamo:<skill>`. Two short commands come with it: `/vamo:builders <owner>/<repo>` (the people
+  doing the work on a repository) and `/vamo:find <plain words>` (one search from a description).
 - **In Claude on the web and desktop** it installs from **Customize**, **Plugins**, and the
   skills load in chat. Type `/` to pick one. Updates sync from this repository.
 - **Everywhere else** the same folders under `skills/` work as plain skills, or as pages an
   agent reads from a URL.
 
-The plugin carries skills only. It holds no credentials and connects to nothing by itself:
-`vamo-setup` walks through connecting.
+### What this plugin connects to
+
+The plugin adds the Vamo MCP server at `https://mcp.vamotalent.ai/mcp/search`, which asks you to
+sign in to Vamo in the browser on first use. The skills tell your agent to call that server, or the
+Vamo API at `https://api.vamotalent.ai` with your own Vamo API key. The plugin holds no
+credentials, runs no scripts or hooks on your machine, and sends nothing anywhere else. A Vamo
+account is needed: https://vamotalent.com/pricing. `vamo-setup` walks through connecting.
 
 To upload single skills instead of the plugin, each [release](https://github.com/vamo-ai/vamo-skills/releases)
 carries one zip per skill.
@@ -137,8 +149,9 @@ is a wording fix. A major version means the earlier behavior is now wrong.
 4. Assert only what you verified. Cite the spec, the route tree, or the measurement.
 5. Teach method and point at the spec for routes and parameters. If the spec is missing
    something an agent needs, open a change against the spec as well.
-6. On every change, raise the version in the header and in `skills.json` and add a changelog
-   line. `skills.json` also carries each skill's display `title`, `summary` and `files`.
+6. On every change, raise the version in the header and in `skills.json`, raise the plugin
+   version in `.claude-plugin/plugin.json`, `.cursor-plugin/plugin.json` and
+   `gemini-extension.json`, and add a changelog line. `skills.json` also carries each skill's display `title`, `summary` and `files`.
 
 Every pull request is validated. Run the same checks first, on a branch that is up to date with
 `main`:
@@ -156,17 +169,23 @@ python3 scripts/validate.py --base origin/main
 - Every file under `skills/` is a regular file of UTF-8 text, so the contents policy can read
   all of it. An image, a PDF or a symbolic link does not pass. Link to a picture, or describe
   it in words.
-- The plugin manifests parse and name the same plugin as `skills.json`.
+- The plugin manifests parse and name the same plugin as `skills.json`, and the Cursor and Gemini
+  manifests carry the same name and version as `.claude-plugin/plugin.json`.
 - The contents policy holds: no em dashes, nothing that looks like a key in any file, and none
   of the words listed at the top of the script, in route and field names too.
-- A skill that changed has a higher version, and `CHANGELOG.md` changed with it. This is the
-  check that needs `--base`.
+- A skill that changed has a higher version, and `CHANGELOG.md` changed with it. A change to a
+  skill, a command or an MCP config also needs a higher plugin version. These are the checks
+  that need `--base`.
 - `bash scripts/package.sh` builds one zip per skill.
 
 A merge to `main` that changes a skill publishes a
 [release](https://github.com/vamo-ai/vamo-skills/releases) with those zips attached, tagged
 `skills-<date>-r<run>`. The release runs the version check against the last release, so a skill
 that reached `main` without a higher version holds the next release until it has one.
+
+## License
+
+[MIT](LICENSE).
 
 ## Contents policy
 

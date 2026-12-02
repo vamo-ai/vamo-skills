@@ -21,6 +21,11 @@ CHANGELOG = "CHANGELOG.md"
 README = "README.md"
 PLUGIN = ".claude-plugin/plugin.json"
 MARKETPLACE = ".claude-plugin/marketplace.json"
+# the same plugin for other tools, which carry the same name and version as PLUGIN
+OTHER_MANIFESTS = (".cursor-plugin/plugin.json", "gemini-extension.json")
+# what the plugin ships besides skills; a change here or under skills/ needs a higher plugin version,
+# because a plugin with a version stays on it until the version changes
+PLUGIN_PARTS = ("commands", ".mcp.json", "mcp.json", "gemini-extension.json", "GEMINI.md")
 
 # every skill entry in skills.json carries these
 MANIFEST_FIELDS = ("title", "version", "updated", "path", "summary", "files")
@@ -300,6 +305,13 @@ def check_plugin(manifest):
         names = [p.get("name") for p in listed if isinstance(p, dict)] if isinstance(listed, list) else []
         if expected not in names:
             fail(MARKETPLACE, f'lists no plugin named "{expected}"')
+    version = plugin.get("version") if isinstance(plugin, dict) else None
+    if version_numbers(version) is None:
+        fail(PLUGIN, f'version "{version}" is not three integers, as in 1.2.3')
+    for path in OTHER_MANIFESTS:
+        other = load_json(path)
+        if isinstance(other, dict) and (other.get("name"), other.get("version")) != (expected, version):
+            fail(path, f'name and version are "{other.get("name")}" {other.get("version")}, {PLUGIN} has "{expected}" {version}')
 
 
 def skill_files():
@@ -407,6 +419,16 @@ def check_base(ref, skills):
             )
     if changed_skills and CHANGELOG not in changed:
         fail(CHANGELOG, f"did not change, but these skills changed since {ref}: {', '.join(changed_skills)}")
+    parts = git("diff", "--name-only", "--no-renames", base, "--", *PLUGIN_PARTS).stdout.split()
+    parts += git("ls-files", "--others", "--exclude-standard", "--", *PLUGIN_PARTS).stdout.split()
+    if changed_skills or parts:
+        try:
+            old = version_numbers(json.loads(git("show", f"{base}:{PLUGIN}").stdout).get("version"))
+        except (ValueError, AttributeError):
+            old = None  # no version at the base, so any version is higher
+        new = version_numbers((load_json(PLUGIN) or {}).get("version"))
+        if old and new and new <= old:
+            fail(PLUGIN, f"the plugin changed since {ref}, so its version has to be higher than {'.'.join(map(str, old))}")
 
 
 def main():
@@ -421,9 +443,10 @@ def main():
     manifest = load_json(MANIFEST)
     skills = check_manifest(manifest)
     check_plugin(manifest)
-    for path in (README, CHANGELOG):
+    for path in (README, CHANGELOG, "llms-install.md"):
         check_policy(path, words=False)
-    for path in (MANIFEST, *skill_files()):
+    commands = sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / "commands").glob("*.md"))
+    for path in (MANIFEST, "GEMINI.md", *commands, *skill_files()):
         check_policy(path, words=True)
     files = repository_files()
     for path in files:

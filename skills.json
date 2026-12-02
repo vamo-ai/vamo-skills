@@ -1,5 +1,5 @@
 {
-  "updated": "2026-10-19",
+  "updated": "2026-11-30",
   "repository": "https://github.com/vamo-ai/vamo-skills",
   "skills": {
     "vamo-setup": {
@@ -30,10 +30,10 @@
     },
     "vamo-search": {
       "title": "Search",
-      "version": "3.3.0",
-      "updated": "2026-10-19",
+      "version": "3.4.0",
+      "updated": "2026-11-16",
       "path": "skills/vamo-search",
-      "summary": "Find engineers by what they built, from a technology, a company, a repository, a place, one person or a whole job description. Includes turning intake notes into a search spec, covering a broad topic without missing the famous items, and query phrasings for 50 domains.",
+      "summary": "Find engineers by what they built, from a technology, a company, a repository, a place, one person or a whole job description. Includes turning intake notes into a search spec, covering a broad topic without missing the famous items, query phrasings for 50 domains, and hidden gems: strong engineers other sources miss, with every title checked before anyone is presented.",
       "files": [
         "SKILL.md",
         "references/discovery-recipes.md",
@@ -41,13 +41,14 @@
         "references/domain-library.md",
         "references/role-decomposition.md",
         "references/role-decomposition-example.md",
-        "references/fanout.md"
+        "references/fanout.md",
+        "references/hidden-gems.md"
       ]
     },
     "vamo-enrich": {
       "title": "Enrich",
-      "version": "1.4.0",
-      "updated": "2026-10-19",
+      "version": "1.4.2",
+      "updated": "2026-11-30",
       "path": "skills/vamo-enrich",
       "summary": "Learn more about people you already have, wherever they came from: candidates in an applicant tracking system such as Ashby, LinkedIn profiles, applicants, a spreadsheet. A strength read, location, LinkedIn, current role, contact details, screening for real engineering work, a one-page summary and a full research report.",
       "files": [
@@ -68,8 +69,8 @@
     },
     "vamo-workflows": {
       "title": "Workflows",
-      "version": "1.2.0",
-      "updated": "2026-10-14",
+      "version": "1.2.2",
+      "updated": "2026-11-30",
       "path": "skills/vamo-workflows",
       "summary": "Vamo together with the other tools your agent can reach, with links to each one's official setup: Slack, Ashby, Greenhouse, Lever, Gmail, Outlook, Google Sheets and Calendar, HubSpot. The common hand-offs, example systems to build, where a scheduled agent can run, and the rules for runs that repeat.",
       "files": [

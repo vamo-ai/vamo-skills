@@ -4,6 +4,26 @@ Each skill carries its own version in its `SKILL.md` header and in `skills.json`
 alters what an agent should do raises the minor version. A wording or formatting fix raises the
 patch version. A change that makes earlier behavior wrong raises the major version.
 
+## 2026-11-30
+
+- **Plugin 1.0.2**. The description says Cracked score. The skills and tools do not change.
+- **Plugin 1.0.1**. New name and description, and more search keywords. The skills and tools do not
+  change.
+- **vamo-enrich 1.4.2, vamo-workflows 1.2.2**. Wording only.
+
+## 2026-11-16
+
+- **Plugin 1.0.0**. The `vamo` plugin now has a version, an MIT license and the fields Anthropic's
+  plugin directory reads. It adds the Vamo MCP server (`https://mcp.vamotalent.ai/mcp/search`,
+  browser sign-in) and two commands, `/vamo:builders` and `/vamo:find`, both built on
+  `vamo-search`. The same folder is a Cursor plugin and a Gemini CLI extension, and
+  `llms-install.md` tells an agent how to add the MCP server. Every change to the plugin now raises
+  its version, and the validator checks this.
+- **vamo-search 3.4.0**. Hidden gems, in `references/hidden-gems.md`: strong engineers other
+  sources miss, such as junior or unrelated titles, no LinkedIn or a stale one, early career, open
+  to work, or likely founders. Each lane pairs proof of work with a weak public signal and a reach
+  cap, and the agent checks each title against the dated role history before presenting anyone.
+
 ## 2026-11-12
 
 - **vamo-outreach 1.1.0**. First messages follow the prompts Vamo's sequence product used, now
@@ -14,6 +34,10 @@ patch version. A change that makes earlier behavior wrong raises the major versi
   three or four short paragraphs under 120 words. Messages no longer rotate opening styles, which
   pushed drafts toward long, clever lines that read as written by AI. "Impressed" and "great fit"
   are allowed again, and the `opening_shape` merge field is gone.
+
+## 2026-10-28
+
+- **vamo-enrich 1.4.1, vamo-workflows 1.2.1**. Wording only.
 
 ## 2026-10-19
 

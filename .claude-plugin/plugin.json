@@ -1,10 +1,20 @@
 {
   "name": "vamo",
-  "description": "Agent skills for sourcing software engineers with Vamo: setup, troubleshooting, search, lookup, personalized outreach and workflows with your other tools.",
-  "homepage": "https://vamotalent.ai",
+  "displayName": "Vamo - Find Cracked Engineers",
+  "version": "1.0.2",
+  "description": "Find cracked engineers that traditional search misses. Match GitHub, LinkedIn and Cracked score.",
+  "homepage": "https://vamotalent.com/skills",
   "repository": "https://github.com/vamo-ai/vamo-skills",
+  "license": "MIT",
   "author": {
     "name": "Vamo",
-    "url": "https://vamotalent.ai"
-  }
+    "url": "https://vamotalent.com",
+    "email": "support@vamo.app"
+  },
+  "keywords": ["engineers", "developers", "hiring", "talent", "recruiting", "technical-recruiting", "sourcing", "developer-search", "github", "linkedin", "mcp"],
+  "icon": "./assets/logo.svg",
+  "documentationUrl": "https://vamotalent.com/skills",
+  "supportUrl": "https://github.com/vamo-ai/vamo-skills/issues",
+  "privacyPolicyUrl": "https://vamotalent.com/privacy",
+  "termsOfServiceUrl": "https://vamotalent.com/terms"
 }
