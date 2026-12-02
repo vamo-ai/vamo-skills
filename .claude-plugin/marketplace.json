@@ -6,7 +6,7 @@
     {
       "name": "vamo",
       "source": "./",
-      "description": "Access setup, search, role decomposition and end-to-end sourcing with the Vamo Developer API."
+      "description": "Find cracked engineers that traditional search misses. Match GitHub, LinkedIn and Cracked score."
     }
   ]
 }
