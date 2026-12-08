@@ -1,0 +1,11 @@
+{
+  "name": "vamo",
+  "version": "1.0.2",
+  "description": "Find cracked engineers that traditional search misses. Match GitHub, LinkedIn and Cracked score.",
+  "author": { "name": "Vamo", "url": "https://vamotalent.com", "email": "support@vamo.app" },
+  "homepage": "https://vamotalent.com/get-started/cursor",
+  "repository": "https://github.com/vamo-ai/vamo-skills",
+  "license": "MIT",
+  "keywords": ["engineers", "developers", "hiring", "talent", "recruiting", "technical-recruiting", "sourcing", "developer-search", "github", "linkedin", "mcp"],
+  "logo": "assets/logo.svg"
+}

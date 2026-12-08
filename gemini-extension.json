@@ -1,0 +1,11 @@
+{
+  "name": "vamo",
+  "version": "1.0.2",
+  "description": "Find cracked engineers that traditional search misses. Match GitHub, LinkedIn and Cracked score.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "vamo": {
+      "httpUrl": "https://mcp.vamotalent.ai/mcp/search"
+    }
+  }
+}

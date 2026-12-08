@@ -1,9 +1,9 @@
 ---
 name: vamo-search
-description: Use when searching for software developers with Vamo, from a technology, a company, a repository, a place, one great person or a whole job description. Covers turning intake notes into a search spec (lanes, gates, rank signals), covering a broad topic with many queries without missing the famous items, running the search, and reading results correctly. Also use when a filter seems ignored, a page comes back short, the same people repeat, strong developers are missing, or results are celebrity maintainers, thin profiles or keyword noise. Triggers "find engineers who", "who built X", "find more like this person", "here is the job description", "turn these intake notes into a search", "what should we search for this req", "find the best N", "make sure we don't miss anyone", "source for this role".
+description: Use when searching for software developers with Vamo, from a technology, a company, a repository, a place, one great person or a whole job description. Covers turning intake notes into a search spec (lanes, gates, rank signals), covering a broad topic with many queries without missing the famous items, running the search, and reading results correctly. Also use when a filter seems ignored, a page comes back short, the same people repeat, strong developers are missing, or results are celebrity maintainers, thin profiles or keyword noise. Also finds hidden gems, strong engineers other sources miss (junior or odd titles, no or stale LinkedIn, early career, open to work). Triggers "find engineers who", "who built X", "find more like this person", "here is the job description", "turn these intake notes into a search", "what should we search for this req", "find the best N", "make sure we don't miss anyone", "source for this role", "hidden gems", "underrated engineers", "people other tools miss".
 metadata:
-  version: "3.3.0"
-  updated: "2026-10-19"
+  version: "3.4.0"
+  updated: "2026-11-16"
 ---
 
 # Vamo Search
@@ -21,7 +21,7 @@ wins.**
 
 Everything below is enough to search with one request and no other reading. `vamo-setup`
 gets a person connected and covers direct access over HTTP. `vamo-troubleshooting` covers errors
-and a connection that stops working. Five reference files go deeper:
+and a connection that stops working. Six reference files go deeper:
 
 - `references/discovery-recipes.md`: twelve starting points and the request for each. **Start
   here when someone asks to find people.**
@@ -34,6 +34,10 @@ and a connection that stops working. Five reference files go deeper:
   `references/role-decomposition-example.md`.
 - `references/fanout.md`: covering a broad topic with many queries plus the famous items keyword
   search misses, then ranking the union.
+- `references/hidden-gems.md`: strong engineers other sources miss (junior or unrelated titles, no
+  LinkedIn or a stale one, early career, open to work, likely founders). Each lane pairs proof of
+  work with a weak public signal and a reach cap, and every title is checked against the dated
+  role history before anyone is presented.
 
 **With the Vamo MCP tools.** If your tool list has the Vamo tools, use them to make the calls.
 They hold the credential, so skip **Auth** below, and they take the same bodies as the API:
